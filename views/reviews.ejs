@@ -12,7 +12,7 @@
 					<div class="title">
 						Reviews for <%= restaurant_name %>
 					</div>
-					<% if (locals.allUsers) { %>
+					<% if (locals.allReviews) { %>
 						<div class="table-container">
 						<table class="table is-bordered is-hoverable is-striped is-narrow">
 							<thead>
@@ -24,12 +24,12 @@
 							</tr>
 							</thead>
 							<% let i=0; %>
-							<% for(i=0; i < allUsers.length; i++) { %>
+							<% for(i=0; i < allReviews.length; i++) { %>
 							<tr>
-								<td><%= allUsers[i].first_name %></td>
-								<td><%= allUsers[i].last_name %></td>
-								<td><%= allUsers[i].email %></td>
-								<td><a href="/deleteUser?id=<%= allUsers[i].web_user_id %>">
+								<td><%= allReviews[i].details %></td>
+								<td><%= allReviews[i].reviewer_name %></td>
+								<td><%= allReviews[i].rating %></td>
+								<td><a href="/deleteReview?id=<%= allReviews[i].review_id %>">
 									<span class="icon is-small">
 										<i class="fas fa-user-times"></i>
 									</span></a>
@@ -38,7 +38,7 @@
 							<% } %>
 							<tfoot>
 								<tr> <td colspan="4">
-								There are <%= i %> users.
+								There are <%= i %> reviews.
 								</td> </tr>
 							</tfoot>
 						</table>
@@ -47,31 +47,25 @@
 							<form action="/addUser" method="post">
 								<div class="field is-horizontal">
 									<div class="field-label is-normal">
-										<label class="label">Add New User</label>
+										<label class="label">Add New Review</label>
 									</div>
 									<div class="field-body">
 										<div class="field">
 											<p class="control is-expanded">
-												<input name="first_name" class="input" type="text"
-												placeholder="First Name">
+												<input name="reviewer_name" class="input" type="text"
+												placeholder="Your Name">
 											</p>
 										</div>
 										<div class="field">
 											<p class="control is-expanded">
-												<input name="last_name" class="input" type="text"
-												placeholder="Last Name">
+												<input name="details" class="input" type="text"
+												placeholder="Review">
 											</p>
 										</div>
 										<div class="field">
 											<p class="control is-expanded">
-												<input name="email" class="input" type="email"
-												placeholder="Email">
-											</p>
-										</div>
-										<div class="field">
-											<p class="control is-expanded">
-												<input name="password" class="input" type="password"
-												placeholder="Password">
+												<input name="rating" class="input" type="number"
+												placeholder="Rating (0 to 5)">
 											</p>
 										</div>
 										<div class="field">
